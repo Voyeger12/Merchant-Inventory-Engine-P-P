@@ -29,7 +29,7 @@
   - [Normalisierung](#normalisierung)
   - [Integrität und Konsistenz](#integrität-und-konsistenz)
 - [UI/UX-Konzept](#uiux-konzept)
-- [Startmodi (Endnutzer vs. Entwicklung)](#startmodi-endnutzer-vs-entwicklung)
+- [Start aus dem Quellcode](#start-aus-dem-quellcode)
 - [Build, Test, Publish](#build-test-publish)
 - [Logging, Diagnose und Fehlerbehandlung](#logging-diagnose-und-fehlerbehandlung)
 - [Qualitätssicherung](#qualitätssicherung)
@@ -63,10 +63,8 @@ Der Fokus lag auf:
 
 ## Release und Download
 
-- Aktueller Release: `v1.0`
-- Download (GitHub Releases):
-  - <https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P/releases>
-  - Direkt zum Tag `v1.0`: <https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P/releases/tag/v1.0>
+- Der Download zu Release v1.0 enthält nur den .NET-Launcher `MerchantInventoryEngine.exe`. Die für den Start benötigte `MerchantInventoryEngine.dll` fehlt im Release. [Release v1.0](https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P/releases/tag/v.1.0)
+- Zum Ausprobieren siehe [Start aus dem Quellcode](#start-aus-dem-quellcode) oder [Build, Test, Publish](#build-test-publish) für einen eigenen Windows-x64-Build.
 
 ---
 
@@ -211,23 +209,17 @@ Der Fokus lag auf:
 
 ---
 
-## Startmodi (Endnutzer vs. Entwicklung)
+## Start aus dem Quellcode
 
-### Endnutzer
+Voraussetzungen sind Windows und das .NET 10 SDK. Führe die Skripte und CLI-Beispiele im Stammverzeichnis des geklonten Repositories aus.
 
-- Datei: `start.bat`
-- Verhalten:
-  - schneller App-Start
-  - kein Unit-Testlauf
-  - professionelle Endnutzer-Experience
+```powershell
+git clone https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P.git
+cd Merchant-Inventory-Engine-P-P
+```
 
-### Entwicklung/Debug
-
-- Datei: `start-dev.bat`
-- Verhalten:
-  - führt zuerst `dotnet test` aus
-  - startet nur bei erfolgreichem Testlauf
-  - ideal für lokale Qualitätssicherung
+- `start.bat` startet die App mit `dotnet run`.
+- `start-dev.bat` führt zuerst die MSTest-Suite aus und startet die App bei einem erfolgreichen Testlauf.
 
 ---
 
@@ -251,7 +243,7 @@ dotnet test
 dotnet run --project MerchantInventoryEngine/MerchantInventoryEngine.csproj
 ```
 
-### EXE (Single File, self-contained)
+### Windows-x64-Build (self-contained)
 
 ```powershell
 dotnet publish MerchantInventoryEngine/MerchantInventoryEngine.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
@@ -259,13 +251,14 @@ dotnet publish MerchantInventoryEngine/MerchantInventoryEngine.csproj -c Release
 
 Ausgabe:
 
-`MerchantInventoryEngine/bin/Release/net10.0-windows/win-x64/publish/`
+`MerchantInventoryEngine/bin/Release/net10.0-windows/win-x64/publish/`. Beim Weitergeben des Builds gehören die nativen Bibliotheken aus dem Publish-Ordner zur EXE. [Microsoft Learn zur Single-File-Veröffentlichung](https://learn.microsoft.com/de-de/dotnet/core/deploying/single-file/overview#native-libraries)
 
 ---
 
 ## Logging, Diagnose und Fehlerbehandlung
 
-- Logdatei: `logs/app.log`
+- Datenbank: `merchant_inventory.db` im Arbeitsverzeichnis des gestarteten Prozesses.
+- Logdatei: `logs/app.log` relativ zum Anwendungsverzeichnis (`AppContext.BaseDirectory`).
 - Zentrale Logger-Klasse: `AppLogger`
 - Globale Exception-Handler in `Program.cs`
 - Startup-Fehler: technisch ins Log, nutzerfreundliche Meldung im Dialog
@@ -281,7 +274,7 @@ Ausgabe:
 ## Qualitätssicherung
 
 - Testprojekt: `MerchantInventoryEngine.Tests`
-- Aktueller Stand: `12/12` Tests erfolgreich
+- Die Suite enthält 12 MSTest-Testmethoden. Den aktuellen Stand eines Checkouts zeigt `dotnet test`.
 - Abgedeckte Bereiche:
   - Preisberechnung
   - Multiplier-Grenzwerte
