@@ -1,6 +1,6 @@
 namespace MerchantInventoryEngine
 {
-    partial class Form1
+    partial class MainForm
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -381,7 +381,7 @@ namespace MerchantInventoryEngine
             this.textBoxPriceExplanation.TabIndex = 1;
             this.textBoxPriceExplanation.WordWrap = true;
             // 
-            // Form1
+            // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
@@ -411,9 +411,9 @@ namespace MerchantInventoryEngine
             this.Controls.Add(this.comboBoxLocation);
             this.Controls.Add(this.comboBoxPersonality);
             this.MainMenuStrip = this.menuStrip1;
-            this.Name = "Form1";
+            this.Name = "MainForm";
             this.Text = "Merchant Inventory Engine";
-            this.Load += new System.EventHandler(this.Form1_Load);
+            this.Load += new System.EventHandler(this.MainForm_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewInventory)).EndInit();

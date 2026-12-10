@@ -14,7 +14,7 @@ using MerchantInventoryEngine.Services;
 
 namespace MerchantInventoryEngine
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
         private readonly DatabaseHelper _db;
         private const int MinGridWidth = 720;
@@ -29,12 +29,12 @@ namespace MerchantInventoryEngine
         private bool _showPriceExplanation;
         private float _lastFontScale = -1f;
 
-        public Form1()
+        public MainForm()
             : this(new DatabaseHelper(), true)
         {
         }
 
-        public Form1(DatabaseHelper db, bool performHealthCheck = true)
+        public MainForm(DatabaseHelper db, bool performHealthCheck = true)
         {
             InitializeComponent();
             _db = db;
@@ -50,7 +50,7 @@ namespace MerchantInventoryEngine
             _allInventory = new List<InventoryItem>();
         }
 
-        private async void Form1_Load(object sender, EventArgs e)
+        private async void MainForm_Load(object sender, EventArgs e)
         {
             StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
@@ -62,13 +62,13 @@ namespace MerchantInventoryEngine
             panelPriceExplanation.Visible = false;
             _showPriceExplanation = false;
             priceErklaerungsmodusAnzeigenToolStripMenuItem.Checked = false;
-            Resize += Form1_Resize;
+            Resize += MainForm_Resize;
             UpdateResponsiveTypography();
             UpdateResponsiveLayout();
             SetStatus("⚔️ The Merchant stands ready...");
         }
 
-        private void Form1_Resize(object? sender, EventArgs e)
+        private void MainForm_Resize(object? sender, EventArgs e)
         {
             UpdateResponsiveTypography();
             UpdateResponsiveLayout();

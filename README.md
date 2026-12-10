@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-informational)
 ![Framework](https://img.shields.io/badge/.NET-WinForms-purple)
 ![Database](https://img.shields.io/badge/database-SQLite-003B57)
-![Tests](https://img.shields.io/badge/tests-MSTest-success)
+[![Tests](https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P/actions/workflows/tests.yml/badge.svg)](https://github.com/Voyeger12/Merchant-Inventory-Engine-P-P/actions/workflows/tests.yml)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
@@ -120,7 +120,7 @@ Der Fokus lag auf:
 
 ### Schichtenmodell
 
-- **View** (`Form1`, `SplashForm`)
+- **View** (`MainForm`, `SplashForm`)
   - UI-Darstellung
   - User-Interaktionen
   - Responsive Layout/Typografie
@@ -147,12 +147,12 @@ Der Fokus lag auf:
 2. `SplashForm` wird angezeigt.
 3. `DatabaseHelper` initialisiert DB (`SchemaVersion`, Migrationen, Seed).
 4. `IsDatabaseHealthy()` prüft Integrität.
-5. `Form1` startet mit bereits geprüftem `DatabaseHelper`.
-6. `Form1` lädt Modifier und initialisiert UI.
+5. `MainForm` startet mit bereits geprüftem `DatabaseHelper`.
+6. `MainForm` lädt Modifier und initialisiert UI.
 
 ### Verzahnung der Komponenten
 
-- `Form1` ruft ausschließlich den `MerchantController` für Fachlogik auf.
+- `MainForm` ruft ausschließlich den `MerchantController` für Fachlogik auf.
 - `MerchantController` verwendet `DatabaseHelper` (Daten) + `PriceCalculator` (Formel).
 - `AppLogger` wird von Startup, Data, Controller und UI genutzt.
 - `Program.cs` trennt klar technische Startprüfung von Nutzeroberfläche.

@@ -50,7 +50,7 @@ static class Program
             }
             splash.Hide();
 
-            Application.Run(new Form1(db, performHealthCheck: false));
+            Application.Run(new MainForm(db, performHealthCheck: false));
         }
         catch (Exception ex)
         {

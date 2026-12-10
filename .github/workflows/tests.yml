@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build und Tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Wiederherstellen
+        run: dotnet restore MerchantInventoryEngine.slnx
+
+      - name: Auf bekannte Sicherheitslücken prüfen
+        shell: pwsh
+        run: |
+          $ausgabe = dotnet list MerchantInventoryEngine.slnx package --vulnerable --include-transitive 2>&1
+          $ausgabe
+          if ($ausgabe -match "hat die folgenden anfälligen Pakete|has the following vulnerable packages") { exit 1 }
+
+      - name: Bauen
+        run: dotnet build MerchantInventoryEngine.slnx --configuration Release --no-restore
+
+      - name: Tests
+        run: dotnet test MerchantInventoryEngine.slnx --configuration Release --no-build --verbosity normal
